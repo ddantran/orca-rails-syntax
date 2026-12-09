@@ -25,7 +25,11 @@
       },
       "end": "^(?!(\\1\\s)|\\s*$)",
       "name": "source.js.filter.slim",
-      "patterns": []
+      "patterns": [
+        {
+          "include": "#embedded-ruby"
+        }
+      ]
     },
     {
       "begin": "^(---)\\s*\\n",
@@ -52,7 +56,11 @@
       },
       "end": "^(?!(\\1\\s)|\\s*$)",
       "name": "text.coffeescript.filter.slim",
-      "patterns": []
+      "patterns": [
+        {
+          "include": "#embedded-ruby"
+        }
+      ]
     },
     {
       "begin": "^(\\s*)(markdown):$",
@@ -63,7 +71,11 @@
       },
       "end": "^(?!(\\1\\s)|\\s*$)",
       "name": "text.markdown.filter.slim",
-      "patterns": []
+      "patterns": [
+        {
+          "include": "#embedded-ruby"
+        }
+      ]
     },
     {
       "begin": "^(\\s*)(css):$",
@@ -74,7 +86,11 @@
       },
       "end": "^(?!(\\1\\s)|\\s*$)",
       "name": "text.css.filter.slim",
-      "patterns": []
+      "patterns": [
+        {
+          "include": "#embedded-ruby"
+        }
+      ]
     },
     {
       "begin": "^(\\s*)(sass):$",
@@ -85,7 +101,11 @@
       },
       "end": "^(?!(\\1\\s)|\\s*$)",
       "name": "text.sass.filter.slim",
-      "patterns": []
+      "patterns": [
+        {
+          "include": "#embedded-ruby"
+        }
+      ]
     },
     {
       "begin": "^(\\s*)(scss):$",
@@ -96,7 +116,11 @@
       },
       "end": "^(?!(\\1\\s)|\\s*$)",
       "name": "text.scss.filter.slim",
-      "patterns": []
+      "patterns": [
+        {
+          "include": "#embedded-ruby"
+        }
+      ]
     },
     {
       "begin": "^(\\s*)(less):$",
@@ -107,7 +131,11 @@
       },
       "end": "^(?!(\\1\\s)|\\s*$)",
       "name": "text.less.filter.slim",
-      "patterns": []
+      "patterns": [
+        {
+          "include": "#embedded-ruby"
+        }
+      ]
     },
     {
       "begin": "^(\\s*)(erb):$",
@@ -118,7 +146,11 @@
       },
       "end": "^(?!(\\1\\s)|\\s*$)",
       "name": "text.erb.filter.slim",
-      "patterns": []
+      "patterns": [
+        {
+          "include": "text.html.erb"
+        }
+      ]
     },
     {
       "captures": {
@@ -169,7 +201,7 @@
       "comment": "Verbatim text (can include HTML tags and copied lines)",
       "patterns": [
         {
-          "include": "text.html.basic"
+          "include": "#html"
         },
         {
           "include": "#embedded-ruby"
@@ -269,7 +301,7 @@
           "include": "#embedded-ruby"
         },
         {
-          "include": "text.html.basic"
+          "include": "#html"
         }
       ]
     },
@@ -279,7 +311,7 @@
       "comment": "Inline and root-level HTML tags",
       "patterns": [
         {
-          "include": "text.html.basic"
+          "include": "#html"
         }
       ]
     }
@@ -360,6 +392,65 @@
         {
           "match": "&",
           "name": "invalid.illegal.bad-ampersand.html"
+        }
+      ]
+    },
+    "html": {
+      "patterns": [
+        {
+          "begin": "<!--",
+          "end": "-->",
+          "name": "comment.block.html"
+        },
+        {
+          "begin": "(<)(/?)([a-zA-Z0-9:-]+)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.html"
+            },
+            "2": {
+              "name": "punctuation.definition.tag.begin.html"
+            },
+            "3": {
+              "name": "entity.name.tag.html"
+            }
+          },
+          "end": "(/?>)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.end.html"
+            }
+          },
+          "name": "meta.tag.any.html",
+          "patterns": [
+            {
+              "match": "([a-zA-Z0-9:-]+)(=)",
+              "captures": {
+                "1": {
+                  "name": "entity.other.attribute-name.html"
+                },
+                "2": {
+                  "name": "punctuation.separator.key-value.html"
+                }
+              }
+            },
+            {
+              "match": "\\b[a-zA-Z0-9:-]+\\b",
+              "name": "entity.other.attribute-name.html"
+            },
+            {
+              "include": "#string-double-quoted"
+            },
+            {
+              "include": "#string-single-quoted"
+            },
+            {
+              "include": "#embedded-ruby"
+            }
+          ]
+        },
+        {
+          "include": "#entities"
         }
       ]
     },

@@ -3,7 +3,7 @@
   "id": "rails-syntax",
   "name": "Rails Syntax",
   "version": "0.2.3",
-  "description": "Ruby and ERB syntax highlighting for Rails, using the grammars of the Ruby LSP VS Code extension.",
+  "description": "Ruby, ERB and Slim syntax highlighting for Rails, using the grammars of the Ruby LSP VS Code extension and ruby-slim.tmbundle.",
   "author": {
     "name": "DDan",
     "url": "https://github.com/ddantran"
@@ -19,6 +19,11 @@
       "path": "images/erb-view.png",
       "alt": "An ERB view where <% %> tags highlight as Ruby in text and inside HTML attributes, shown with the Catppuccin Mocha theme",
       "caption": "ERB views, shown with Catppuccin Mocha"
+    },
+    {
+      "path": "images/slim-view.png",
+      "alt": "A Slim view where tags, Ruby control and output lines, and #{} interpolation highlight, shown with the Catppuccin Mocha theme",
+      "caption": "Slim views, shown with Catppuccin Mocha"
     },
     {
       "path": "images/controller.png",
