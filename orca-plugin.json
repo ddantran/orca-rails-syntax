@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "rails-syntax",
   "name": "Rails Syntax",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "description": "Ruby, ERB and Slim syntax highlighting for Rails, using the grammars of the Ruby LSP VS Code extension and ruby-slim.tmbundle.",
   "author": {
     "name": "DDan",
