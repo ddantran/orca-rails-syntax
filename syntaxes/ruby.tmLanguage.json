@@ -183,7 +183,7 @@
       },
       "comment": "symbols as hash key (1.9 syntax)",
       "match": "(?>[a-zA-Z_]\\w*(?>[?!])?)(:)(?!:)",
-      "name": "constant.language.symbol.hashkey.ruby"
+      "name": "constant.other.symbol.hashkey.ruby"
     },
     {
       "captures": {
@@ -193,7 +193,7 @@
       },
       "comment": "symbols as hash key (1.8 syntax)",
       "match": "(?<!:)(:)(?>[a-zA-Z_]\\w*(?>[?!])?)(?=\\s*=>)",
-      "name": "constant.language.symbol.hashkey.ruby"
+      "name": "constant.other.symbol.hashkey.ruby"
     },
     {
       "comment": "everything being a reserved word, not a value and needing a 'end' is a..",
@@ -290,7 +290,7 @@
       "begin": "\\b(ENV)\\[",
       "beginCaptures": {
         "1": {
-          "name": "variable.other.constant.ruby"
+          "name": "support.class.ruby"
         }
       },
       "end": "]",
@@ -302,7 +302,13 @@
       ]
     },
     {
-      "match": "\\b[A-Z]\\w*(?=((\\.|::)[A-Za-z]|\\[))",
+      "comment": "ALL_CAPS constants. Classes of the standard library, and a name before \"::\" or \".new\", get the class rule below",
+      "match": "\\b(?!(?:CSV|ENV|ERB|GC|HMAC|HTTPS?|IO|JSON|MD5|RSA|SHA\\d+|URI|YAML)\\b)[A-Z][A-Z0-9_]+\\b(?!\\(|::[A-Za-z_]|\\.new\\b)",
+      "name": "constant.other.ruby"
+    },
+    {
+      "comment": "Class and module names; a name before \"(\" is a method call such as Integer(\"1\")",
+      "match": "\\b[A-Z]\\w*\\b(?!\\()",
       "name": "support.class.ruby"
     },
     {
@@ -313,15 +319,6 @@
       "comment": "Rails methods called without parentheses; the call rule at the end of the list handles the parenthesized form",
       "match": "(?<![\\w.:@$])\\b(?:has_many|has_one|belongs_to|has_and_belongs_to_many|validates|validates_presence_of|validates_uniqueness_of|validates_length_of|validates_numericality_of|validates_format_of|validates_inclusion_of|validates_exclusion_of|validates_acceptance_of|validates_confirmation_of|validates_associated|validates_each|validates_with|default_scope|accepts_nested_attributes_for|store_accessor|attr_readonly|has_secure_password|has_secure_token|has_one_attached|has_many_attached|has_rich_text|before_validation|after_validation|before_save|around_save|after_save|before_create|around_create|after_create|before_update|around_update|after_update|before_destroy|around_destroy|after_destroy|after_commit|after_create_commit|after_update_commit|after_destroy_commit|after_save_commit|after_rollback|after_initialize|after_find|after_touch|broadcasts_to|before_action|after_action|around_action|skip_before_action|skip_after_action|skip_around_action|prepend_before_action|append_before_action|helper_method|protect_from_forgery|rescue_from|respond_to|render|redirect_to|redirect_back|redirect_back_or_to|send_data|send_file|http_basic_authenticate_with|link_to|button_to|link_to_if|link_to_unless|mail_to|form_with|form_for|form_tag|fields_for|content_tag|content_for|image_tag|video_tag|audio_tag|favicon_link_tag|stylesheet_link_tag|javascript_include_tag|javascript_importmap_tags|csrf_meta_tags|csp_meta_tag|turbo_frame_tag|turbo_stream_from|number_to_currency|number_to_human|number_to_percentage|number_with_delimiter|time_ago_in_words|distance_of_time_in_words|simple_format|pluralize|strip_tags|url_for|text_field|text_area|password_field|hidden_field|check_box|radio_button|file_field|number_field|email_field|phone_field|date_field|search_field|collection_select|options_for_select|select_tag|label_tag|text_field_tag|submit_tag|check_box_tag|hidden_field_tag)\\b(?![?!(]|:(?!:)|\\s*=[^=~>])",
       "name": "entity.name.function.rails.ruby"
-    },
-    {
-      "comment": "Generic names count as Rails methods only when an argument follows, so a variable with the same name stays plain",
-      "match": "(?<![\\w.:@$])\\b(?:scope|enum|delegate|store|attribute|serialize|validate|layout|resource|resources|namespace|concern|concerns|head|sanitize|normalizes|encrypts|broadcasts)\\b(?=[ \\t]+(?!(?:if|unless|while|until|and|or|then|do|end|rescue|ensure|in|not|else|elsif)\\b)(?::[\\w\\\"']|[\\\"'@\\[]|->|\\w))",
-      "name": "entity.name.function.rails.ruby"
-    },
-    {
-      "match": "\\b[_A-Z]\\w*\\b",
-      "name": "variable.other.constant.ruby"
     },
     {
       "begin": "(->)\\(",
@@ -370,7 +367,7 @@
       "name": "meta.function.method.with-arguments.ruby",
       "patterns": [
         {
-          "begin": "(?=[&*_a-zA-Z])",
+          "begin": "[ \\t]*(?=[&*_a-zA-Z])",
           "end": "(?=[,)])",
           "patterns": [
             {
@@ -384,7 +381,7 @@
       ]
     },
     {
-      "begin": "(?x)\n(?=def\\b)                          # optimization to help Oniguruma fail fast\n(?<=^|\\s)(def)\\s+\n(\n  (?>[a-zA-Z_]\\w*(?>\\.|::))?      # method prefix\n  (?>                               # method name\n    [a-zA-Z_]\\w*(?>[?!]|=(?!>))?\n    |\n    ===?|!=|>[>=]?|<=>|<[<=]?|[%&`/\\|]|\\*\\*?|=?~|[-+]@?|\\[]=?\n  )\n)\n[ \\t]\n(?=[ \\t]*[^\\s#;])                 # make sure the following is not comment",
+      "begin": "(?x)\n(?=def\\b)                          # optimization to help Oniguruma fail fast\n(?<=^|\\s)(def)\\s+\n(\n  (?>[a-zA-Z_]\\w*(?>\\.|::))?      # method prefix\n  (?>                               # method name\n    [a-zA-Z_]\\w*(?>[?!]|=(?!>))?\n    |\n    ===?|!=|>[>=]?|<=>|<[<=]?|[%&`/\\|]|\\*\\*?|=?~|[-+]@?|\\[]=?\n  )\n)\n[ \\t]\n(?![ \\t]*=(?:\\s|$))                # an endless method has a body here, not arguments\n(?=[ \\t]*[^\\s#;])                 # make sure the following is not comment",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.def.ruby"
@@ -398,7 +395,7 @@
       "name": "meta.function.method.with-arguments.ruby",
       "patterns": [
         {
-          "begin": "(?=[&*_a-zA-Z])",
+          "begin": "[ \\t]*(?=[&*_a-zA-Z])",
           "end": "(?=,|;|\\s*#|\\s*$)",
           "patterns": [
             {
@@ -425,7 +422,12 @@
       "name": "meta.function.method.without-arguments.ruby"
     },
     {
-      "match": "(?x)\n\\b\n(\n  [\\d](?>_?\\d)*                             # 100_000\n  (\\.(?![^[:space:][:digit:]])(?>_?\\d)*)?   # fractional part\n  ([eE][-+]?\\d(?>_?\\d)*)?                   # 1.23e-4\n  |\n  0\n  (?:\n    [xX]\\h(?>_?\\h)*|\n    [oO]?[0-7](?>_?[0-7])*|\n    [bB][01](?>_?[01])*|\n    [dD]\\d(?>_?\\d)*\n  )                                           # A base indicator can only be used with an integer\n)\\b",
+      "comment": "Any method called without parentheses: a name, a space, then something that can only start an argument",
+      "match": "(?<![\\w.:@$])(?<!\\balias )(?!(?:and|or|not)\\b)[a-z_]\\w*[?!]?(?=[ \\t]+(?::[\\w\"']|[\"'@$]|\\[[:\"'A-Z]|\\d|->|%[wWiIqQ][\\[({<]|(?!(?:if|unless|while|until|and|or|then|do|end|rescue|ensure|in|when|else|elsif)\\b(?!:))[A-Za-z_]))",
+      "name": "entity.name.function.call.ruby"
+    },
+    {
+      "match": "(?x)\n\\b\n(\n  [\\d](?>_?\\d)*                             # 100_000\n  (\\.(?![^[:space:][:digit:]])(?>_?\\d)*)?   # fractional part\n  ([eE][-+]?\\d(?>_?\\d)*)?                   # 1.23e-4\n  |\n  0\n  (?:\n    [xX]\\h(?>_?\\h)*|\n    [oO]?[0-7](?>_?[0-7])*|\n    [bB][01](?>_?[01])*|\n    [dD]\\d(?>_?\\d)*\n  )                                           # A base indicator can only be used with an integer\n)r?i?\\b",
       "name": "constant.numeric.ruby"
     },
     {
@@ -442,7 +444,7 @@
           "name": "punctuation.definition.symbol.end.ruby"
         }
       },
-      "name": "constant.language.symbol.ruby",
+      "name": "constant.other.symbol.ruby",
       "patterns": [
         {
           "match": "\\\\['\\\\]",
@@ -464,7 +466,7 @@
           "name": "punctuation.section.symbol.end.ruby"
         }
       },
-      "name": "constant.language.symbol.interpolated.ruby",
+      "name": "constant.other.symbol.interpolated.ruby",
       "patterns": [
         {
           "include": "#interpolated_ruby"
@@ -550,7 +552,7 @@
       ]
     },
     {
-      "begin": "(?x)\n(?<![\\w)])((/))(?![?*+])(?!\\s*$)\n(?=\n  (?:\\\\/|[^/])*+          # Do NOT change the order\n  /[eimnosux]*\\s*\n  (?:\n    [)\\]}#.,?:]|\\|\\||&&|<=>|=>|==|=~|!~|!=|;|$|\n    if|else|elsif|then|do|end|unless|while|until|or|and\n  )\n)",
+      "begin": "(?x)\n(?<![\\w)])((/))(?![?*+])(?!\\s*$)\n(?=\n  (?:\\\\.|[^\\\\/])*+          # Do NOT change the order\n  /[eimnosux]*\\s*\n  (?:\n    [)\\]}#.,?:]|\\|\\||&&|<=>|=>|==|=~|!~|!=|;|$|\n    if|else|elsif|then|do|end|unless|while|until|or|and\n  )\n)",
       "captures": {
         "1": {
           "name": "string.regexp.interpolated.ruby"
@@ -562,6 +564,30 @@
       "comment": "regular expression literal with interpolation",
       "contentName": "string.regexp.interpolated.ruby",
       "end": "((/[eimnosux]*))",
+      "patterns": [
+        {
+          "include": "#regex_sub"
+        }
+      ]
+    },
+    {
+      "comment": "regular expression literal over several lines: \"/\" where a value starts, with no closing \"/\" on its line",
+      "begin": "(?:(?<=[=(\\[,{|~&:>;]|\\W!|\\s\\?|\\b(?:if|or)|\\b(?:and|not)|\\b(?:when|then|else)|\\b(?:elsif|while|until)|\\b(?:unless|return))[ \\t]*(/)|^\\s*(/)(?![ \\t]+[^\\s\\\\]))(?=(?:\\\\.|[^/\\\\])*\\\\?$)",
+      "beginCaptures": {
+        "1": {
+          "name": "string.regexp.interpolated.ruby"
+        },
+        "2": {
+          "name": "string.regexp.interpolated.ruby"
+        }
+      },
+      "contentName": "string.regexp.interpolated.ruby",
+      "end": "/[eimnosux]*",
+      "endCaptures": {
+        "0": {
+          "name": "string.regexp.interpolated.ruby"
+        }
+      },
       "patterns": [
         {
           "include": "#regex_sub"
@@ -693,7 +719,7 @@
           "name": "punctuation.section.array.end.ruby"
         }
       },
-      "name": "constant.language.symbol.interpolated.ruby",
+      "name": "constant.other.symbol.interpolated.ruby",
       "patterns": [
         {
           "include": "#interpolated_ruby"
@@ -719,7 +745,7 @@
           "name": "punctuation.section.array.end.ruby"
         }
       },
-      "name": "constant.language.symbol.interpolated.ruby",
+      "name": "constant.other.symbol.interpolated.ruby",
       "patterns": [
         {
           "include": "#interpolated_ruby"
@@ -745,7 +771,7 @@
           "name": "punctuation.section.array.end.ruby"
         }
       },
-      "name": "constant.language.symbol.interpolated.ruby",
+      "name": "constant.other.symbol.interpolated.ruby",
       "patterns": [
         {
           "include": "#interpolated_ruby"
@@ -771,7 +797,7 @@
           "name": "punctuation.section.array.end.ruby"
         }
       },
-      "name": "constant.language.symbol.interpolated.ruby",
+      "name": "constant.other.symbol.interpolated.ruby",
       "patterns": [
         {
           "include": "#interpolated_ruby"
@@ -797,7 +823,7 @@
           "name": "punctuation.section.array.end.ruby"
         }
       },
-      "name": "constant.language.symbol.interpolated.ruby",
+      "name": "constant.other.symbol.interpolated.ruby",
       "patterns": [
         {
           "include": "#interpolated_ruby"
@@ -820,7 +846,7 @@
           "name": "punctuation.section.array.end.ruby"
         }
       },
-      "name": "constant.language.symbol.ruby",
+      "name": "constant.other.symbol.ruby",
       "patterns": [
         {
           "match": "\\\\]|\\\\\\\\",
@@ -844,7 +870,7 @@
           "name": "punctuation.section.array.end.ruby"
         }
       },
-      "name": "constant.language.symbol.ruby",
+      "name": "constant.other.symbol.ruby",
       "patterns": [
         {
           "match": "\\\\\\)|\\\\\\\\",
@@ -868,7 +894,7 @@
           "name": "punctuation.section.array.end.ruby"
         }
       },
-      "name": "constant.language.symbol.ruby",
+      "name": "constant.other.symbol.ruby",
       "patterns": [
         {
           "match": "\\\\>|\\\\\\\\",
@@ -892,7 +918,7 @@
           "name": "punctuation.section.array.end.ruby"
         }
       },
-      "name": "constant.language.symbol.ruby",
+      "name": "constant.other.symbol.ruby",
       "patterns": [
         {
           "match": "\\\\}|\\\\\\\\",
@@ -916,7 +942,7 @@
           "name": "punctuation.section.array.end.ruby"
         }
       },
-      "name": "constant.language.symbol.ruby",
+      "name": "constant.other.symbol.ruby",
       "patterns": [
         {
           "comment": "Cant be named because its not necessarily an escape.",
@@ -1448,7 +1474,7 @@
           "name": "punctuation.definition.symbol.end.ruby"
         }
       },
-      "name": "constant.language.symbol.ruby",
+      "name": "constant.other.symbol.ruby",
       "patterns": [
         {
           "match": "\\\\\\)|\\\\\\\\",
@@ -1472,7 +1498,7 @@
           "name": "punctuation.definition.symbol.end.ruby"
         }
       },
-      "name": "constant.language.symbol.ruby",
+      "name": "constant.other.symbol.ruby",
       "patterns": [
         {
           "match": "\\\\>|\\\\\\\\",
@@ -1496,7 +1522,7 @@
           "name": "punctuation.definition.symbol.end.ruby"
         }
       },
-      "name": "constant.language.symbol.ruby",
+      "name": "constant.other.symbol.ruby",
       "patterns": [
         {
           "match": "\\\\]|\\\\\\\\",
@@ -1520,7 +1546,7 @@
           "name": "punctuation.definition.symbol.end.ruby"
         }
       },
-      "name": "constant.language.symbol.ruby",
+      "name": "constant.other.symbol.ruby",
       "patterns": [
         {
           "match": "\\\\}|\\\\\\\\",
@@ -1544,7 +1570,7 @@
           "name": "punctuation.definition.symbol.end.ruby"
         }
       },
-      "name": "constant.language.symbol.ruby",
+      "name": "constant.other.symbol.ruby",
       "patterns": [
         {
           "comment": "Cant be named because its not necessarily an escape.",
@@ -1559,8 +1585,8 @@
         }
       },
       "comment": "symbols",
-      "match": "(?x)\n(?<!:)(:)\n(?>\n  [$a-zA-Z_]\\w*(?>[?!]|=(?![>=]))?\n  |\n  ===?|<=>|>[>=]?|<[<=]?|[%&`/\\|]|\\*\\*?|=?~|[-+]@?|\\[]=?\n  |\n  @@?[a-zA-Z_]\\w*\n)",
-      "name": "constant.language.symbol.ruby"
+      "match": "(?x)\n(?<!:)(:)\n(?>\n  \\$(?:[!@&`'+~=/\\\\,;.<>*$?:\"]|_\\b|\\d+|-[0adFiIlpv]\\b)\n  |\n  [$a-zA-Z_]\\w*(?>[?!]|=(?![>=]))?\n  |\n  ===?|<=>|>[>=]?|<[<=]?|[%&`/\\|]|\\*\\*?|=?~|[-+]@?|\\[]=?\n  |\n  @@?[a-zA-Z_]\\w*\n)",
+      "name": "constant.other.symbol.ruby"
     },
     {
       "begin": "^=begin",
@@ -2207,7 +2233,7 @@
       ]
     },
     {
-      "begin": "(?>((<<[-~]?([\"'`]?)([A-Za-z_]\\w*)\\3,\\s?)*<<[-~]?([\"'`]?)([A-Za-z_]\\w*)\\5))(.*)",
+      "begin": "(?<![\\w\\])}?!])(?>((<<[-~]?([\"'`]?)([A-Za-z_]\\w*)\\3,\\s?)*<<[-~]?([\"'`]?)([A-Za-z_]\\w*)\\5))(.*)",
       "beginCaptures": {
         "1": {
           "name": "string.definition.begin.ruby"
@@ -2220,7 +2246,7 @@
           ]
         }
       },
-      "comment": "heredoc with multiple inputs and indented terminator",
+      "comment": "heredoc with multiple inputs and indented terminator; \"a<<b\" without spaces is a shift",
       "end": "^\\s*\\6$",
       "endCaptures": {
         "0": {
@@ -2241,7 +2267,7 @@
       ]
     },
     {
-      "begin": "(?<={|{\\s+|[^A-Za-z0-9_:@$]do|^do|[^A-Za-z0-9_:@$]do\\s+|^do\\s+)(\\|)",
+      "begin": "(?<={|{\\s+|[^A-Za-z0-9_:@$]do|^do|[^A-Za-z0-9_:@$]do\\s+|^do\\s+)(\\|)(?!\\|)",
       "name": "meta.block.parameters.ruby",
       "captures": {
         "1": {
@@ -2252,8 +2278,17 @@
       "patterns": [
         {
           "begin": "(?![\\s,|(])",
-          "end": "(?=,|\\|\\s*)",
+          "end": "(?=,|(?<!\\|)\\|(?!\\|))",
           "patterns": [
+            {
+              "match": "\\G([a-zA-Z_]\\w*)(:)",
+              "name": "constant.other.symbol.hashkey.parameter.block.ruby",
+              "captures": {
+                "2": {
+                  "name": "punctuation.definition.constant.ruby"
+                }
+              }
+            },
             {
               "match": "\\G((?:&|\\*\\*?)?)([a-zA-Z_][\\w_]*)",
               "captures": {
@@ -2261,9 +2296,12 @@
                   "name": "storage.type.variable.ruby"
                 },
                 "2": {
-                  "name": "variable.other.block.ruby"
+                  "name": "variable.parameter.block.ruby"
                 }
               }
+            },
+            {
+              "include": "$self"
             }
           ]
         },
@@ -2371,17 +2409,17 @@
     },
     {
       "name": "meta.function-call.ruby",
-      "begin": "(?<=[^\\.]\\.|::)(?=[a-zA-Z][a-zA-Z0-9_!?]*[^a-zA-Z0-9_!?])",
+      "begin": "(?<=[^\\.]\\.|::)(?=[a-zA-Z_][a-zA-Z0-9_!?]*[^a-zA-Z0-9_!?])",
       "end": "(?<=[a-zA-Z0-9_!?])(?=[^a-zA-Z0-9_!?])",
       "patterns": [
         {
           "name": "entity.name.function.ruby",
-          "match": "([a-zA-Z][a-zA-Z0-9_!?]*)(?=[^a-zA-Z0-9_!?])"
+          "match": "([a-zA-Z_][a-zA-Z0-9_!?]*)(?=[^a-zA-Z0-9_!?])"
         }
       ]
     },
     {
-      "begin": "([a-zA-Z]\\w*[!?]?)(\\()",
+      "begin": "([a-zA-Z_]\\w*[!?]?)(\\()",
       "beginCaptures": {
         "1": {
           "name": "entity.name.function.ruby"
@@ -2402,6 +2440,11 @@
           "include": "$self"
         }
       ]
+    },
+    {
+      "comment": "Any other name. Inside a string (#{}, ERB in an HTML attribute) it would otherwise take the string color",
+      "match": "[a-z_]\\w*(?:[?!](?!=))?",
+      "name": "variable.other.ruby"
     }
   ],
   "repository": {

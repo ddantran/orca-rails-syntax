@@ -10,7 +10,9 @@ Ruby, ERB and Slim syntax highlighting for Orca, built from the TextMate grammar
 - **Ruby:** for the files below, Orca uses this plugin's grammar instead of its built-in Ruby highlighting.
 - **ERB:** adds highlighting for ERB views.
 - **Slim:** adds highlighting for `.slim` views (so `.html.slim`), with Ruby highlighted in `=`, `-` and `#{}`.
-- **Rails:** methods like `belongs_to`, `before_action` and `link_to` get the function color.
+- **Method calls:** calls without parentheses get the function color, so Rails and RSpec methods like
+  `belongs_to`, `before_action`, `create_table` and `it` stand out.
+- **Names in strings:** variables inside `#{}`, and in `<%= %>` inside an HTML attribute, keep their own color.
 
 | Language | Files |
 | --- | --- |

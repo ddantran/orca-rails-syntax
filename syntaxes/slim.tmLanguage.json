@@ -190,6 +190,9 @@
       ]
     },
     {
+      "include": "#ruby-attribute"
+    },
+    {
       "include": "#tag-attribute"
     },
     {
@@ -246,6 +249,9 @@
           "patterns": [
             {
               "include": "#root-class-id-tag"
+            },
+            {
+              "include": "#ruby-attribute"
             },
             {
               "include": "#tag-attribute"
@@ -573,6 +579,9 @@
     "tag-stuff": {
       "patterns": [
         {
+          "include": "#ruby-attribute"
+        },
+        {
           "include": "#tag-attribute"
         },
         {
@@ -592,6 +601,128 @@
         },
         {
           "include": "#embedded-ruby"
+        }
+      ]
+    },
+    "ruby-attribute": {
+      "comment": "An attribute with a Ruby value: the value ends at the first space outside brackets. The lookahead keeps text such as n=what's out",
+      "begin": "(?x)\n(?<=[\\s(\\[{])([\\w.:@-]+)(==?)(?=[^\\s\"'=/#])\n(?=   # quotes and brackets close on this line\n  (?>\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|[^\\s\"'()\\[\\]{}]|\n    (\\((?>\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|[^\"'()\\[\\]{}]|\\g<3>)*+\\)|\n     \\[(?>\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|[^\"'()\\[\\]{}]|\\g<3>)*+\\]|\n     \\{(?>\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|[^\"'()\\[\\]{}]|\\g<3>)*+\\})\n  )++(?:[\\s\\])}]|$)\n)",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.other.attribute-name.event.slim"
+        },
+        "2": {
+          "name": "punctuation.separator.key-value.html"
+        }
+      },
+      "contentName": "source.ruby.embedded.slim",
+      "end": "(?=[\\s\\])}]|$)",
+      "patterns": [
+        {
+          "comment": "A name that ends the value is not a call with arguments",
+          "match": "(?<![\\w.:@$])(?!(?:true|false|nil|self)\\b)[a-z_]\\w*[?!]?(?=[\\s\\])}]|$)",
+          "name": "variable.other.ruby"
+        },
+        {
+          "include": "#ruby-parentheses"
+        },
+        {
+          "include": "source.ruby"
+        }
+      ]
+    },
+    "ruby-parentheses": {
+      "patterns": [
+        {
+          "begin": "([a-zA-Z_]\\w*[?!]?)(\\()",
+          "beginCaptures": {
+            "1": {
+              "name": "entity.name.function.ruby"
+            },
+            "2": {
+              "name": "punctuation.section.function.ruby"
+            }
+          },
+          "end": "\\)",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.function.ruby"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#ruby-parentheses"
+            },
+            {
+              "include": "source.ruby"
+            }
+          ]
+        },
+        {
+          "begin": "\\(",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.scope.begin.ruby"
+            }
+          },
+          "end": "\\)",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.scope.end.ruby"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#ruby-parentheses"
+            },
+            {
+              "include": "source.ruby"
+            }
+          ]
+        },
+        {
+          "begin": "\\[",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.scope.begin.ruby"
+            }
+          },
+          "end": "\\]",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.scope.end.ruby"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#ruby-parentheses"
+            },
+            {
+              "include": "source.ruby"
+            }
+          ]
+        },
+        {
+          "begin": "\\{",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.scope.begin.ruby"
+            }
+          },
+          "end": "\\}",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.scope.end.ruby"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#ruby-parentheses"
+            },
+            {
+              "include": "source.ruby"
+            }
+          ]
         }
       ]
     }
