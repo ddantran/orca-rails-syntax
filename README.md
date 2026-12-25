@@ -2,7 +2,9 @@
 
 [![Orca installs](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fonorca.dev%2Fplugins%2Fstats.json&query=%24.plugins%5B%27ddantran.rails-syntax%27%5D.installs&label=Orca%20installs)](https://onorca.dev/plugins/ddantran/orca-rails-syntax)
 
-![Rails Syntax: Ruby and ERB highlighting in Orca, shown with the Catppuccin Mocha theme](images/cover.png)
+![Rails Syntax: Ruby, ERB and Slim highlighting in Orca, shown with the Catppuccin Espresso theme](images/cover.png)
+
+The theme in the images is [Catppuccin Espresso](https://github.com/ddantran/orca-catppuccin-espresso), my true-black theme for Orca.
 
 Ruby, ERB and Slim syntax highlighting for Orca, built from the TextMate grammars of the
 [Ruby LSP](https://github.com/Shopify/ruby-lsp) VS Code extension.
