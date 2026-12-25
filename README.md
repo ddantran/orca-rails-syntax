@@ -10,8 +10,11 @@ Ruby, ERB and Slim syntax highlighting for Orca, built from the TextMate grammar
 [Ruby LSP](https://github.com/Shopify/ruby-lsp) VS Code extension.
 
 - **Ruby:** for the files below, Orca uses this plugin's grammar instead of its built-in Ruby highlighting.
-- **ERB:** adds highlighting for ERB views.
-- **Slim:** adds highlighting for `.slim` views (so `.html.slim`), with Ruby highlighted in `=`, `-` and `#{}`.
+- **ERB:** adds highlighting for ERB views, with JavaScript in `<script>` and CSS in `<style>`, and for `.js.erb` files.
+- **Slim:** adds highlighting for `.slim` views (so `.html.slim`), with Ruby highlighted in `=`, `-` and `#{}`,
+  and JavaScript and CSS in `javascript:` and `css:` blocks.
+- **Heredocs:** `<<~SQL`, `<<~JS`, `<<~CSS` and `<<~HTML` highlight as their own language, with `#{}` as Ruby.
+  Inside an HTML tag, `#{}` keeps the color of the text around it.
 - **Method calls:** calls without parentheses get the function color, so Rails and RSpec methods like
   `belongs_to`, `before_action`, `create_table` and `it` stand out.
 - **Names in strings:** variables inside `#{}`, and in `<%= %>` inside an HTML attribute, keep their own color.
@@ -20,11 +23,12 @@ Ruby, ERB and Slim syntax highlighting for Orca, built from the TextMate grammar
 | --- | --- |
 | Ruby | `.rb`, `.rake`, `.gemspec`, `.ru`, `.jbuilder`, `.builder`, `.rbi`, `.podspec`, `Gemfile`, `Rakefile`, `Guardfile`, `Capfile`, `Podfile`, `Fastfile`, `Vagrantfile`, `Brewfile`, `Buildfile` |
 | ERB | `.erb` (so `.html.erb`), `.rhtml`, `.rhtm` |
+| JavaScript with ERB | `.js.erb` |
 | Slim | `.slim` (so `.html.slim`) |
 
 `<% %>` and `<%= %>` highlight as Ruby in text, tag bodies and attribute values. Colors come from
-the grammar scopes only: Ruby LSP's server-side semantic tokens are not part of this plugin. CSS
-and JavaScript inside ERB views stay plain.
+the grammar scopes only: Ruby LSP's server-side semantic tokens are not part of this plugin. The
+text of a `style="…"` attribute keeps the string color.
 
 ## Install
 

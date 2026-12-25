@@ -10,6 +10,7 @@
       "include": "#erb-tags"
     },
     {
+      "comment": "Orca reloads a grammar only when its own file changes. When a release changes an included grammar (HTML, JavaScript, CSS, Ruby), set its version here: 0.5.0",
       "include": "text.html.basic"
     }
   ],

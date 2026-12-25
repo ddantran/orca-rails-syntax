@@ -23,13 +23,16 @@
           "name": "constant.language.name.javascript.filter.slim"
         }
       },
-      "end": "^(?!(\\1\\s)|\\s*$)",
       "name": "source.js.filter.slim",
       "patterns": [
         {
           "include": "#embedded-ruby"
+        },
+        {
+          "include": "source.js"
         }
-      ]
+      ],
+      "while": "^(?=\\1\\s|\\s*$)"
     },
     {
       "begin": "^(---)\\s*\\n",
@@ -84,13 +87,16 @@
           "name": "constant.language.name.css.filter.slim"
         }
       },
-      "end": "^(?!(\\1\\s)|\\s*$)",
       "name": "text.css.filter.slim",
       "patterns": [
         {
           "include": "#embedded-ruby"
+        },
+        {
+          "include": "source.css"
         }
-      ]
+      ],
+      "while": "^(?=\\1\\s|\\s*$)"
     },
     {
       "begin": "^(\\s*)(sass):$",

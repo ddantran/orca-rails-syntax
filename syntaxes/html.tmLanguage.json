@@ -1903,7 +1903,7 @@
                   "include": "text.html.erb#erb-tags"
                 },
                 {
-                  "begin": "\\G",
+                  "begin": "(?<=[eE])\\G",
                   "captures": {
                     "1": {
                       "name": "punctuation.definition.tag.end.html"
@@ -1921,7 +1921,7 @@
                   ]
                 },
                 {
-                  "begin": "(?!\\G)",
+                  "begin": "(?!</(?i:style))",
                   "end": "(?=</(?i:style))",
                   "name": "source.css",
                   "patterns": [
@@ -2021,7 +2021,7 @@
                           "include": "text.html.erb#erb-tags"
                         },
                         {
-                          "begin": "\\G",
+                          "begin": "(?!</(?i:script))",
                           "end": "(?=</(?i:script))",
                           "name": "source.js",
                           "patterns": [
@@ -2048,7 +2048,12 @@
                                     }
                                   },
                                   "end": "(?=</script)|\\n",
-                                  "name": "comment.line.double-slash.js"
+                                  "name": "comment.line.double-slash.js",
+                                  "patterns": [
+                                    {
+                                      "include": "text.html.erb#erb-tags"
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -2060,7 +2065,12 @@
                                 }
                               },
                               "end": "\\*/|(?=</script)",
-                              "name": "comment.block.js"
+                              "name": "comment.block.js",
+                              "patterns": [
+                                {
+                                  "include": "text.html.erb#erb-tags"
+                                }
+                              ]
                             },
                             {
                               "include": "source.js"

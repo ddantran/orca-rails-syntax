@@ -1,0 +1,11 @@
+{
+  "scopeName": "source.js.erb",
+  "patterns": [
+    {
+      "include": "text.html.erb#erb-tags"
+    },
+    {
+      "include": "source.js"
+    }
+  ]
+}

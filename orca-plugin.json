@@ -60,6 +60,14 @@
         "extensions": [".erb", ".rhtml", ".rhtm"]
       },
       {
+        "id": "js-erb",
+        "title": "JavaScript (ERB)",
+        "scopeName": "source.js.erb",
+        "path": "syntaxes/js-erb.tmLanguage.json",
+        "configuration": "syntaxes/js-erb-configuration.json",
+        "extensions": [".js.erb"]
+      },
+      {
         "id": "slim",
         "title": "Slim",
         "scopeName": "text.slim",
@@ -72,6 +80,24 @@
         "title": "HTML (for ERB)",
         "scopeName": "text.html.basic",
         "path": "syntaxes/html.tmLanguage.json"
+      },
+      {
+        "id": "javascript-embedded",
+        "title": "JavaScript (embedded)",
+        "scopeName": "source.js",
+        "path": "syntaxes/javascript.tmLanguage.json"
+      },
+      {
+        "id": "css-embedded",
+        "title": "CSS (embedded)",
+        "scopeName": "source.css",
+        "path": "syntaxes/css.tmLanguage.json"
+      },
+      {
+        "id": "sql-embedded",
+        "title": "SQL (embedded)",
+        "scopeName": "source.sql",
+        "path": "syntaxes/sql.tmLanguage.json"
       }
     ]
   }

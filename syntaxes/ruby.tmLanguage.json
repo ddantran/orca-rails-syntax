@@ -1673,6 +1673,19 @@
           "while": "^(?!\\s*((?:[_\\w]+_|)HTML)\\s*$)",
           "patterns": [
             {
+              "comment": "Ruby after the opening tag, on the same line",
+              "match": "(?<=\\w|\\w[\"'`])\\G.+",
+              "captures": {
+                "0": {
+                  "patterns": [
+                    {
+                      "include": "$self"
+                    }
+                  ]
+                }
+              }
+            },
+            {
               "include": "#heredoc"
             },
             {
@@ -1709,6 +1722,19 @@
           "contentName": "text.haml",
           "while": "^(?!\\s*((?:[_\\w]+_|)HAML)\\s*$)",
           "patterns": [
+            {
+              "comment": "Ruby after the opening tag, on the same line",
+              "match": "(?<=\\w|\\w[\"'`])\\G.+",
+              "captures": {
+                "0": {
+                  "patterns": [
+                    {
+                      "include": "$self"
+                    }
+                  ]
+                }
+              }
+            },
             {
               "include": "#heredoc"
             },
@@ -1747,6 +1773,19 @@
           "while": "^(?!\\s*((?:[_\\w]+_|)XML)\\s*$)",
           "patterns": [
             {
+              "comment": "Ruby after the opening tag, on the same line",
+              "match": "(?<=\\w|\\w[\"'`])\\G.+",
+              "captures": {
+                "0": {
+                  "patterns": [
+                    {
+                      "include": "$self"
+                    }
+                  ]
+                }
+              }
+            },
+            {
               "include": "#heredoc"
             },
             {
@@ -1783,6 +1822,19 @@
           "contentName": "source.sql",
           "while": "^(?!\\s*((?:[_\\w]+_|)SQL)\\s*$)",
           "patterns": [
+            {
+              "comment": "Ruby after the opening tag, on the same line",
+              "match": "(?<=\\w|\\w[\"'`])\\G.+",
+              "captures": {
+                "0": {
+                  "patterns": [
+                    {
+                      "include": "$self"
+                    }
+                  ]
+                }
+              }
+            },
             {
               "include": "#heredoc"
             },
@@ -1821,6 +1873,19 @@
           "while": "^(?!\\s*((?:[_\\w]+_|)(?:GRAPHQL|GQL))\\s*$)",
           "patterns": [
             {
+              "comment": "Ruby after the opening tag, on the same line",
+              "match": "(?<=\\w|\\w[\"'`])\\G.+",
+              "captures": {
+                "0": {
+                  "patterns": [
+                    {
+                      "include": "$self"
+                    }
+                  ]
+                }
+              }
+            },
+            {
               "include": "#heredoc"
             },
             {
@@ -1857,6 +1922,19 @@
           "contentName": "source.css",
           "while": "^(?!\\s*((?:[_\\w]+_|)CSS)\\s*$)",
           "patterns": [
+            {
+              "comment": "Ruby after the opening tag, on the same line",
+              "match": "(?<=\\w|\\w[\"'`])\\G.+",
+              "captures": {
+                "0": {
+                  "patterns": [
+                    {
+                      "include": "$self"
+                    }
+                  ]
+                }
+              }
+            },
             {
               "include": "#heredoc"
             },
@@ -1895,6 +1973,19 @@
           "while": "^(?!\\s*((?:[_\\w]+_|)CPP)\\s*$)",
           "patterns": [
             {
+              "comment": "Ruby after the opening tag, on the same line",
+              "match": "(?<=\\w|\\w[\"'`])\\G.+",
+              "captures": {
+                "0": {
+                  "patterns": [
+                    {
+                      "include": "$self"
+                    }
+                  ]
+                }
+              }
+            },
+            {
               "include": "#heredoc"
             },
             {
@@ -1931,6 +2022,19 @@
           "contentName": "source.c",
           "while": "^(?!\\s*((?:[_\\w]+_|)C)\\s*$)",
           "patterns": [
+            {
+              "comment": "Ruby after the opening tag, on the same line",
+              "match": "(?<=\\w|\\w[\"'`])\\G.+",
+              "captures": {
+                "0": {
+                  "patterns": [
+                    {
+                      "include": "$self"
+                    }
+                  ]
+                }
+              }
+            },
             {
               "include": "#heredoc"
             },
@@ -1969,6 +2073,19 @@
           "while": "^(?!\\s*((?:[_\\w]+_|)(?:JS|JAVASCRIPT))\\s*$)",
           "patterns": [
             {
+              "comment": "Ruby after the opening tag, on the same line",
+              "match": "(?<=\\w|\\w[\"'`])\\G.+",
+              "captures": {
+                "0": {
+                  "patterns": [
+                    {
+                      "include": "$self"
+                    }
+                  ]
+                }
+              }
+            },
+            {
               "include": "#heredoc"
             },
             {
@@ -2005,6 +2122,19 @@
           "contentName": "source.js.jquery",
           "while": "^(?!\\s*((?:[_\\w]+_|)JQUERY)\\s*$)",
           "patterns": [
+            {
+              "comment": "Ruby after the opening tag, on the same line",
+              "match": "(?<=\\w|\\w[\"'`])\\G.+",
+              "captures": {
+                "0": {
+                  "patterns": [
+                    {
+                      "include": "$self"
+                    }
+                  ]
+                }
+              }
+            },
             {
               "include": "#heredoc"
             },
@@ -2043,6 +2173,19 @@
           "while": "^(?!\\s*((?:[_\\w]+_|)(?:SH|SHELL))\\s*$)",
           "patterns": [
             {
+              "comment": "Ruby after the opening tag, on the same line",
+              "match": "(?<=\\w|\\w[\"'`])\\G.+",
+              "captures": {
+                "0": {
+                  "patterns": [
+                    {
+                      "include": "$self"
+                    }
+                  ]
+                }
+              }
+            },
+            {
               "include": "#heredoc"
             },
             {
@@ -2079,6 +2222,19 @@
           "contentName": "source.lua",
           "while": "^(?!\\s*((?:[_\\w]+_|)LUA)\\s*$)",
           "patterns": [
+            {
+              "comment": "Ruby after the opening tag, on the same line",
+              "match": "(?<=\\w|\\w[\"'`])\\G.+",
+              "captures": {
+                "0": {
+                  "patterns": [
+                    {
+                      "include": "$self"
+                    }
+                  ]
+                }
+              }
+            },
             {
               "include": "#heredoc"
             },
@@ -2117,6 +2273,19 @@
           "while": "^(?!\\s*((?:[_\\w]+_|)RUBY)\\s*$)",
           "patterns": [
             {
+              "comment": "Ruby after the opening tag, on the same line",
+              "match": "(?<=\\w|\\w[\"'`])\\G.+",
+              "captures": {
+                "0": {
+                  "patterns": [
+                    {
+                      "include": "$self"
+                    }
+                  ]
+                }
+              }
+            },
+            {
               "include": "#heredoc"
             },
             {
@@ -2154,6 +2323,19 @@
           "while": "^(?!\\s*((?:[_\\w]+_|)(?:YAML|YML))\\s*$)",
           "patterns": [
             {
+              "comment": "Ruby after the opening tag, on the same line",
+              "match": "(?<=\\w|\\w[\"'`])\\G.+",
+              "captures": {
+                "0": {
+                  "patterns": [
+                    {
+                      "include": "$self"
+                    }
+                  ]
+                }
+              }
+            },
+            {
               "include": "#heredoc"
             },
             {
@@ -2190,6 +2372,19 @@
           "contentName": "text.slim",
           "while": "^(?!\\s*((?:[_\\w]+_|)SLIM)\\s*$)",
           "patterns": [
+            {
+              "comment": "Ruby after the opening tag, on the same line",
+              "match": "(?<=\\w|\\w[\"'`])\\G.+",
+              "captures": {
+                "0": {
+                  "patterns": [
+                    {
+                      "include": "$self"
+                    }
+                  ]
+                }
+              }
+            },
             {
               "include": "#heredoc"
             },
@@ -2409,12 +2604,12 @@
     },
     {
       "name": "meta.function-call.ruby",
-      "begin": "(?<=[^\\.]\\.|::)(?=[a-zA-Z_][a-zA-Z0-9_!?]*[^a-zA-Z0-9_!?])",
-      "end": "(?<=[a-zA-Z0-9_!?])(?=[^a-zA-Z0-9_!?])",
+      "begin": "(?<=[^\\.]\\.|::)(?=[a-zA-Z_][a-zA-Z0-9_!?]*(?:[^a-zA-Z0-9_!?]|$))",
+      "end": "(?<=[a-zA-Z0-9_!?])(?=[^a-zA-Z0-9_!?]|$)",
       "patterns": [
         {
           "name": "entity.name.function.ruby",
-          "match": "([a-zA-Z_][a-zA-Z0-9_!?]*)(?=[^a-zA-Z0-9_!?])"
+          "match": "([a-zA-Z_][a-zA-Z0-9_!?]*)(?=[^a-zA-Z0-9_!?]|$)"
         }
       ]
     },
